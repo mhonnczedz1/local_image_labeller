@@ -6,6 +6,40 @@ A frozen TinyCLIP 39M turns a photo into 512 numbers. On top of that sit 305 tin
 
 This repository is a case study. The story of how it got there, including the dead ends, is the main content. The training scripts, the resulting layers and a side-by-side local demo back it up.
 
+## The story in plain words
+
+**The goal.** A photo app needs to know what is in each photo ("a park", "a selfie", "a receipt", "a motorcycle") so it can group photos into albums. It has to do this on the phone itself, offline, with a small model. The target was 3 to 5 labels per photo, mostly correct (at least 7 out of 10).
+
+**The problem.** Small models can describe photos, but turning that into a good list of labels was hard. As first set up, every model returned a ranked list whether or not the labels fit. Only the first label or two were reliable. A bigger model (SigLIP 2, about 95 MB) was heavy for a phone, and it did no better.
+
+**What was tried.**
+1. Zero-shot: match each photo against a list of label words with no training. It named many different labels, but only the first one or two per photo were dependable.
+2. A bigger model. No better, so size was not the problem.
+3. A small trained add-on per label on top of the frozen model. Better calibrated, but each photo still got about one label.
+4. More photos. More labels that worked, but not more labels per photo.
+5. A lower quality bar. A few more labels, but half of them wrong.
+6. Public stock photos. Good for finding labels, poor at matching real phone snapshots.
+
+**What clicked.** The answer key. The training answers came from a cloud model told to "pick the best 4 labels per photo". Every true label it did not pick counted as wrong in training, so the add-ons learned to stay quiet. Asking a yes or no for every candidate label instead, with the same model, code and photos, took the share of photos that pass from 1% to 65%. Training on real phone photos and adding a "top up to 3 labels with the near misses" rule took it to about 80%.
+
+**The result.** A frozen 40 MB TinyCLIP plus 305 tiny layers (0.87 MB), merged into 229 labels, running on a phone. On 175 fresh photos after one retraining round: 79% of labels correct, 94% of photos with 3 or more labels, 78% of photos passing the full rule. Both main targets were met.
+
+**The main lesson.** The model was not the bottleneck. The quality and fullness of the answer key was, and it was cheap to improve because only tiny add-ons were trained, never the 40 MB model.
+
+## How it works, in plain terms
+
+Think of a photo-sorting office.
+
+- **The frozen model is a describer.** It looks at a photo and fills out a standard form with 512 boxes, each holding a number. It never learns anything new here and always fills the form the same way.
+- **Each added layer is a specialist inspector.** There is one per label: the cat inspector, the receipt inspector, the sea inspector. Each reads only the filled-in form, never the photo, and has its own checklist of how much to care about each box. Those "how much to care" numbers are the weights.
+- **Training is an apprenticeship.** An inspector sees many forms with the answer attached ("this one was a cat, this one wasn't") and adjusts the checklist a little after each mistake. A strong "do not memorise" rule keeps them from fixating on quirks of the few photos they saw.
+- **The answer key is the teacher's marking.** A cloud model was the teacher. "Name the best four" marks only four answers and counts every unmentioned true thing as wrong. A yes or no for every candidate is a fair, full marking.
+- **The cut-off is how strict the inspector is.** Each gives a confidence. The bar is set so that when they say "cat" they are right about 7 times in 10, found by testing them on photos they never studied.
+- **The top-up is a "we need at least three tags" rule.** If a photo gets fewer than three, the labels that almost passed are added. Those near misses turned out to be right nearly as often as the rest.
+- **Merging combines duplicate inspectors.** The scooter, moped and motorcycle inspectors become one motorcycle desk.
+
+In machine learning terms this is a **linear probe on a frozen model**: not fine-tuning, because the 40 MB model's weights never change. Only the small heads were trained, which takes seconds per label. It adds a new capability without adding perception, since the heads can only read what the 512 numbers already contain. The two files are packaged separately, so you can retrain or swap the layers without touching the model.
+
 ## Try it
 
 ```
@@ -33,7 +67,7 @@ The demo labels your photo twice from one pass of the model: the base model alon
 
 The training photos are not included (a private library and a stock dataset whose terms bar redistribution). The scripts take any folder of photos, so you can run the same recipe on your own.
 
-## The problem
+## The goal and the bars
 
 A photo app that organises a phone library on the device needs to know what is in each photo (a park, a selfie, a receipt, two people, a motorcycle) to group photos into albums and write about them. Labels are used internally and never shown on a photo, so they can be imperfect, but they must be mostly right, there must be enough of them, and the model has to fit a phone: small, offline, and fast enough to label thousands of photos in the background.
 
@@ -71,9 +105,43 @@ The turning point was not a better model. Bigger models (SigLIP 2 at about 95 MB
 7. [On the phone, and the retraining round](docs/story/07-the-phone.md): what changed on a real device and the fresh-set check.
 8. [Lessons, and what is still open](docs/story/08-lessons.md).
 
+## Will it work on other people's photos?
+
+**Not tested.** Every held-out check in this project (the pilot, the fresh test and both phone rounds) used one person's phone photos. What follows is the expectation and its reasoning, not a measurement.
+
+First, what "229 labels" means. It is what survived on this one library, not a universal set:
+
+| Stage | Count |
+|---|---|
+| Candidate vocabulary (two public tag lists plus 185 phrases added from phone photos) | 5,081 |
+| Distinct labels that appeared in the yes or no answers | well over 1,000 |
+| Layers trained (at least 8 positive examples and a cut-off reaching 70% precision) | 305 |
+| Labels after merging near duplicates and dropping 19 too-broad ones | 229 |
+
+The original goal was about 1,000 labels with 30 or more examples each. That was not reached.
+
+**Likely to transfer**
+- General labels with many training examples: selfie, group photo, sea, mountain, food, building, cat, receipt. They lean on what TinyCLIP already learned from a very large general image set.
+- Nature and animal labels, which the 600 stock photos probably helped with (not separately measured).
+
+**Likely to transfer worse**
+- Labels shaped by one life. The list includes "lanyard", "id card", "classroom", "motorcycle" and "uniform", and some oddities ("urinal", "soap dispenser", "pirate ship") that exist only because those things were in this library.
+- Missing labels. A library full of babies, weddings, sports or food photography will find its important labels absent, and the labeller will offer the nearest ones (the coffee cup in the demo gets "one person" and "close up").
+- Calibration. Each cut-off was tuned so labels are right about 7 times in 10 on this library. On a different mix, a label may be right more or less often.
+
+**How to find out.** Drop other people's photos into the demo for a quick informal check.
+
+**How to adapt it.** The recipe is cheap to repeat and is the point of the project:
+1. Embed the new photos with the same frozen model.
+2. Let TinyCLIP propose about 30 candidate labels per photo, starting from the 5,081 label pool.
+3. Get a yes or no for every candidate (a few hundred to about a thousand photos).
+4. Train the layers (minutes), set cut-offs, and test on photos held out from training.
+
+The 229 labels are best read as a starting set and a worked example. The scripts in `pipeline/` do each step.
+
 ## Honest limits
 
-- The trained layers were fitted on one person's photo library plus 600 stock photos. They are strongest on the kind of everyday phone photos they saw (people, selfies, receipts, vehicles, places) and weaker elsewhere.
+- The trained layers were fitted on one person's photo library plus 600 stock photos. They are strongest on the kind of everyday phone photos they saw (people, selfies, receipts, vehicles, places) and weaker elsewhere. How they would do on other people's photos is untested (see above).
 - The labels were judged by language models acting as blind judges, spot-checked rather than fully checked by a person. Treat the percentages as good estimates, not exact values.
 - Both bars were met on the phone (79% of labels correct, 94% of everyday photos with 3 or more labels). The stricter combined pass rule reached 78%, which is the number to watch. See the lessons chapter.
 - The phone numbers are from one device and are optimistic for older phones with 4 GB of memory.
