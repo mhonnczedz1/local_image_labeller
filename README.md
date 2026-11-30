@@ -39,6 +39,7 @@ The turning point was not a better model. Bigger models (SigLIP 2 at about 95 MB
 
 1. [The goal](docs/story/01-the-goal.md): the constraints, the bars and why TinyCLIP.
 2. [How we measure](docs/story/02-how-we-measure.md): the pass rule, the blind judge, honest cut-offs.
+3. [What zero-shot can do](docs/story/03-zero-shot.md): the no-training baseline and why it falls short.
 
 More chapters follow as the project is built (see the tracker).
 

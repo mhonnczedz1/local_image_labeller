@@ -3,7 +3,7 @@ Documents folder, probe on each model's picture vector, scored on the photos the
 
 | Model | File size | Vector | Precision | Recall | Precision at 85% recall | ms per image (Mac) |
 |---|---|---|---|---|---|---|
-| SigLIP 2 base int8 (today) | 94.6 MB | 768 | 80% | 93% | 82% | 260 |
+| SigLIP 2 base int8 (the first candidate) | 94.6 MB | 768 | 80% | 93% | 82% | 260 |
 | TinyCLIP 8M, int8 | 24.3 MB | 512 | 82% | 92% | 86% | 13 |
 | TinyCLIP 8M, fp32 | 94.1 MB | 512 | 83% | 93% | 83% | 22 |
 | MobileNetV4 small, int8 | 3.9 MB | 1000 | 71% | 94% | 77% | 10 |

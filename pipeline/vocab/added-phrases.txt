@@ -1,0 +1,185 @@
+selfie
+mirror selfie
+group selfie
+portrait
+close-up
+group photo
+landscape photo
+photo of a screen
+screenshot
+document
+receipt
+id card
+presentation slide
+handwritten note
+qr code
+menu
+chat screenshot
+product photo
+meme
+one person
+two people
+three people
+a group of people
+a couple
+a child
+a baby
+a family
+friends
+a crowd
+an elderly person
+a teenager
+a pet
+standing
+sitting
+smiling
+laughing
+posing
+looking at the camera
+looking away
+thumbs up
+peace sign
+hugging
+holding hands
+waving
+arms crossed
+kneeling
+jumping
+black shirt
+black jacket
+black dress
+black hat
+white shirt
+white jacket
+white dress
+white hat
+red shirt
+red jacket
+red dress
+red hat
+blue shirt
+blue jacket
+blue dress
+blue hat
+green shirt
+green jacket
+green dress
+green hat
+yellow shirt
+yellow jacket
+yellow dress
+yellow hat
+pink shirt
+pink jacket
+pink dress
+pink hat
+gray shirt
+gray jacket
+gray dress
+gray hat
+brown shirt
+brown jacket
+brown dress
+brown hat
+sunglasses
+glasses
+face mask
+lanyard
+backpack
+helmet
+scarf
+necklace
+watch
+earrings
+handbag
+apron
+graduation gown
+costume
+suit
+hoodie
+jeans
+shorts
+skirt
+uniform
+cap
+sweater
+t-shirt
+indoor
+outdoor
+street
+street at night
+restaurant
+cafe
+classroom
+office
+hallway
+living room
+bedroom
+kitchen
+bathroom
+mall
+parking lot
+staircase
+beach
+sea view
+hillside
+mountain
+forest
+waterfall
+park
+garden
+church
+market
+airport
+bus
+car interior
+stage
+sunny day
+cloudy sky
+sunset
+night
+dark photo
+blurry photo
+bright light
+backlit
+eating
+drinking
+cooking
+riding a motorcycle
+driving
+walking
+running
+hiking
+swimming
+dancing
+singing
+playing guitar
+playing basketball
+playing badminton
+playing video games
+playing with a child
+studying
+writing
+reading
+working on a laptop
+using a phone
+taking a selfie
+taking a photo
+shopping
+celebrating
+blowing candles
+cutting a cake
+praying
+traveling
+camping
+fishing
+gardening
+cleaning
+exercising
+cycling
+skating
+performing
+presenting
+attending a class
+waiting
+resting
