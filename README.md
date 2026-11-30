@@ -20,6 +20,8 @@ This repository is a case study. The story of how it got there, including the de
 5. A lower quality bar. A few more labels, but half of them wrong.
 6. Public stock photos. Good for finding labels, poor at matching real phone snapshots.
 
+**Why the model needed adapting at all.** TinyCLIP learned from clean, well-composed web photos, and real phone photos are messier: low light, blur, screenshots, receipts, selfies. Layers trained on public stock photos did not carry over (17% of phone photos passing, against about 70% with the same recipe trained on phone photos). That gap is the reason for the small adaptation on top of the frozen model, the linear probe. The exact cause (image quality or subject matter) was not separately tested, so treat it as a well-supported hypothesis.
+
 **What clicked.** The answer key. The training answers came from a cloud model told to "pick the best 4 labels per photo". Every true label it did not pick counted as wrong in training, so the add-ons learned to stay quiet. Asking a yes or no for every candidate label instead, with the same model, code and photos, took the share of photos that pass from 1% to 65%. Training on real phone photos and adding a "top up to 3 labels with the near misses" rule took it to about 80%.
 
 **The result.** A frozen 40 MB TinyCLIP plus 305 tiny layers (0.87 MB), merged into 229 labels, running on a phone. On 175 fresh photos after one retraining round: 79% of labels correct, 94% of photos with 3 or more labels, 78% of photos passing the full rule. Both main targets were met.

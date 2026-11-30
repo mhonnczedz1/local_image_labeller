@@ -12,6 +12,24 @@ Layers trained on 600 public photos with the yes or no key, run on 100 phone pho
 
 Stock photography and phone snapshots differ in subjects, composition and which labels matter. That is the likely reading (the gap itself is measured, the cause was not separately tested). Public photos had been a way to find labels with 30 examples. They could not stand in for the library the labeller had to work on.
 
+## Why the base model needed adapting
+
+TinyCLIP learned from YFCC15M, a 15 million image subset of Flickr photos (the model's name says so). Photos that people choose to share online tend to be composed, in focus and reasonably lit, and stock photos, the public set used here, are more polished still. A phone library looks different: low light, motion blur, cluttered indoor scenes, half-framed subjects, selfies, screenshots, receipts and papers, and many near-identical shots.
+
+The working hypothesis is that the base model's general features are good, but that what separates "cat" from "not cat" in clean web photos is not quite what separates them in a messy phone library. The decision boundaries learned on one do not hold on the other. That is a domain gap, and it is why the model needed adapting to this library at all.
+
+What the numbers support:
+
+- The same recipe gave 17% of everyday photos passing when the layers were trained on public photos, and 68% to 74% when trained on phone photos. Only the training photos changed.
+- Public-photo layers left 29% of phone photos with no label at all.
+
+What was not measured, so it stays a hypothesis:
+
+- The blind-judged zero-shot tests (chapter 3) used public photos only. Zero-shot on phone photos was only compared with a noisy reference, so there is no like-for-like "clean photos against messy photos" number for the base model.
+- Whether the gap comes from image quality or from subject matter (people and paperwork against landscapes and objects) was not separated.
+
+This is the reason a linear probe fits the job. It adapts the model to a particular library cheaply: it re-weights the features the model already produces towards what this library's labels look like, without touching the 40 MB model. The adaptation data has to look like the library it will serve.
+
 ## Training on the author's own photos
 
 The same pipeline, with the phone photos as the key. About 30 candidate labels per photo were proposed (12 phone-photo phrases, 12 by z-score against the library, 6 best raw matches, [`pipeline/make_candidates.py`](../../pipeline/make_candidates.py)), and a small cloud model answered yes or no for each. An average photo got 5.3 clearly visible labels. Thumbnails only, 50 photos per batch, one image read at a time.
