@@ -32,8 +32,8 @@ import numpy as np  # noqa: E402
 
 from labeller import model_files as mf  # noqa: E402
 
-ORT_WEB_VERSION = "1.22.0"
-ORT_WEB_FILES = ("ort.min.js", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm")
+ORT_WEB_VERSION = "1.31.1"  # MIT; the WebAssembly only build, single threaded, so the page needs no special headers
+ORT_WEB_FILES = ("ort.wasm.min.js", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm")
 
 
 def step_model() -> None:

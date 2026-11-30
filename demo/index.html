@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Image Labeller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Local Image Labeller</h1>
+      <p class="lede">The same photo through the same 40 MB model, twice. On the left, the model on its own. On the right, with one small learned layer per label.</p>
+      <p class="privacy" id="privacy">Your photo stays in this tab and is never uploaded. The page only talks to the local server it was loaded from.</p>
+    </header>
+
+    <section id="status" class="status" aria-live="polite">
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p id="status-text">Loading the model (about 40 MB)...</p>
+    </section>
+
+    <section id="drop" class="drop" tabindex="0" hidden>
+      <p><strong>Drop a photo here</strong> or <label class="link">choose one<input id="file" type="file" accept="image/*" hidden></label></p>
+      <p class="hint">JPEG, PNG, WebP or GIF. HEIC is not supported by browsers.</p>
+      <div id="samples" class="samples" aria-label="Sample photos"></div>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <figure>
+        <img id="preview" alt="The photo being labelled">
+        <figcaption id="timing"></figcaption>
+      </figure>
+      <div class="columns">
+        <article class="card" id="base-card">
+          <h2>Base model alone</h2>
+          <p class="sub">Ranks the same 229 labels by how well each matches the photo and shows the top 5. No training.</p>
+          <ol id="base-list"></ol>
+          <p class="note">It always shows 5, whether or not they fit. The number is the match (cosine), and it is not a probability.</p>
+        </article>
+        <article class="card accent" id="layer-card">
+          <h2>With the added layers</h2>
+          <p class="sub">Each label has its own layer and cut-off. Shows labels that pass, topped up to 3.</p>
+          <ol id="layer-list"></ol>
+          <p class="note" id="layer-note"></p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>TinyCLIP 39M (MIT) plus 305 learned layers merged into 229 labels. Runs with onnxruntime-web (WebAssembly). <a href="../README.md">Read the story</a>.</p>
+    </footer>
+  </main>
+  <script src="vendor/ort.wasm.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

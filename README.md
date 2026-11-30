@@ -8,6 +8,17 @@ This repository is a case study. The story of how it got there, including the de
 
 > Status: under construction. The story chapters and results are being added first, then the scripts, the model and the demo. See `docs/PLAN.md` for the tracker.
 
+## Try it
+
+```
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/setup.py                     # base model from huggingface.co, browser runtime from npm
+.venv/bin/python scripts/serve.py                     # the side-by-side demo, local only
+.venv/bin/python -m labeller.cli photo.jpg --compare  # or in the terminal
+```
+
+The demo labels your photo twice from one pass of the model: the base model alone on the left, with the added layers on the right. Details and caveats: [`docs/demo.md`](docs/demo.md).
+
 ## The problem
 
 A photo app that organises a phone library on the device needs to know what is in each photo (a park, a selfie, a receipt, two people, a motorcycle) to group photos into albums and write about them. Labels are used internally and never shown on a photo, so they can be imperfect, but they must be mostly right, there must be enough of them, and the model has to fit a phone: small, offline, and fast enough to label thousands of photos in the background.
