@@ -20,7 +20,7 @@ This repository is a case study. The story of how it got there, including the de
 5. A lower quality bar. A few more labels, but half of them wrong.
 6. Public stock photos. Good for finding labels, poor at matching real phone snapshots.
 
-**Why the model needed adapting at all.** TinyCLIP learned from clean, well-composed web photos, and real phone photos are messier: low light, blur, screenshots, receipts, selfies. Layers trained on public stock photos did not carry over (17% of phone photos passing, against about 70% with the same recipe trained on phone photos). That gap is the reason for the small adaptation on top of the frozen model, the linear probe. The exact cause (image quality or subject matter) was not separately tested, so treat it as a well-supported hypothesis.
+**Why the model needed adapting at all.** TinyCLIP learned from web photos, and a phone library is a different kind of material. This was measured: with the same labels and the same blind judge, the base model alone got 39% of its labels right on 150 public photos and 19% on 150 phone photos. Layers trained on stock photos did not carry over either (17% of phone photos passing, against about 70% when trained on phone photos). That gap is the reason for the small adaptation on top of the frozen model, the linear probe. The obvious cause, blurry or dark phone photos, did not hold up (sharper photos did not score better in either set). The real cause is still open: composition, a label list built around objects, or the judge.
 
 **What clicked.** The answer key. The training answers came from a cloud model told to "pick the best 4 labels per photo". Every true label it did not pick counted as wrong in training, so the add-ons learned to stay quiet. Asking a yes or no for every candidate label instead, with the same model, code and photos, took the share of photos that pass from 1% to 65%. Training on real phone photos and adding a "top up to 3 labels with the near misses" rule took it to about 80%.
 
@@ -65,7 +65,7 @@ The demo labels your photo twice from one pass of the model: the base model alon
 | `model/content_layers.json` | The result: 305 layers, 229 labels, 0.87 MB |
 | `demo/` | The local side-by-side web app |
 | `results/` | The measured numbers behind every chapter, numbers only |
-| `tests/` | 23 tests: layers, tagger, export, CLI, browser parity, privacy |
+| `tests/` | 28 tests: layers, tagger, export, CLI, browser parity, domain gap, privacy |
 
 The training photos are not included (a private library and a stock dataset whose terms bar redistribution). The scripts take any folder of photos, so you can run the same recipe on your own.
 
@@ -93,6 +93,7 @@ The bars, set before the first experiment:
 | Top up every photo to at least 3 labels | Add the best scoring labels just below their cut-off | 78% to 81% pass |
 | Fresh test | 120 photos never seen in any training or tuning | 4.7 labels per photo, 86% visibly correct, 83% of everyday photos pass |
 | On the phone | Relabel 3,552 photos on a mid-range Android phone, judged blind | After a retraining round: 79% of labels correct, 94% of photos with 3 or more labels, 78% pass |
+| Checking why (after the fact) | Base model alone on 150 phone and 150 public photos, same labels, same blind judge | 19% against 39% of labels visible. Not explained by sharpness, brightness or people in the photo |
 
 The turning point was not a better model. Bigger models (SigLIP 2 at about 95 MB) did no better than TinyCLIP 39M at about 40 MB. It was the answer key.
 
@@ -143,7 +144,7 @@ The 229 labels are best read as a starting set and a worked example. The scripts
 
 ## Honest limits
 
-- The trained layers were fitted on one person's photo library plus 600 stock photos. They are strongest on the kind of everyday phone photos they saw (people, selfies, receipts, vehicles, places) and weaker elsewhere. How they would do on other people's photos is untested (see above).
+- The trained layers were fitted on one person's photo library plus 600 stock photos. They are strongest on the kind of everyday phone photos they saw (people, selfies, receipts, vehicles, places) and weaker elsewhere. How they would do on other people's photos is untested (see above). That the base model is much less reliable on phone photos than on public ones is measured (chapter 5); why is not fully explained.
 - The labels were judged by language models acting as blind judges, spot-checked rather than fully checked by a person. Treat the percentages as good estimates, not exact values.
 - Both bars were met on the phone (79% of labels correct, 94% of everyday photos with 3 or more labels). The stricter combined pass rule reached 78%, which is the number to watch. See the lessons chapter.
 - The phone numbers are from one device and are optimistic for older phones with 4 GB of memory.

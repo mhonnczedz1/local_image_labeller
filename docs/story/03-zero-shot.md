@@ -53,7 +53,7 @@ Keeping only the strongest matches helps precision and kills the count:
 
 To reach 70% by zero-shot you must keep about one label per photo. The bar asks for three or more. [`results/zero-shot-judged-tinyclip.md`](../../results/zero-shot-judged-tinyclip.md).
 
-One thing to keep in mind about the judged tests below: they used public stock photos, which are cleaner than phone snapshots. Zero-shot on phone photos was only compared with a noisy reference (round 1), so there is no like-for-like judged number for the two kinds of photo. [Chapter 5](05-own-photos.md) explains why that matters.
+One thing to keep in mind about the judged tests below: they used public stock photos, which turn out to be much easier for the base model than phone snapshots. [Chapter 5](05-own-photos.md) re-runs zero-shot on both kinds of photo with the same judge: 39% of labels visible on public photos against 19% on phone photos.
 
 ## Was the model the limit?
 

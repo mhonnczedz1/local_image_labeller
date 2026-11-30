@@ -73,6 +73,7 @@ Commits are made at the end of each milestone, with the tracker ticked in the sa
 - [x] M8 Web demo: side-by-side labelling in the browser, parity test against Python (verified in Node with the real WebAssembly runtime and in Chrome through Playwright, see `docs/demo.md`)
 - [x] M9 The phone run and the retraining round: chapter 6, lessons and open items
 - [x] M10 Polish: README with screenshots, final checks, privacy test green
+- [x] M11 Domain gap test (added after publishing): zero-shot base model on 150 phone against 150 public photos, same labels, same blind judge. Result: 19% against 39% of labels visible; not explained by sharpness, brightness or people in the photo (`pipeline/domain_gap.py`, `results/domain-gap.md`, chapter 5)
 
 ## Acceptance check (final)
 

@@ -14,19 +14,46 @@ Stock photography and phone snapshots differ in subjects, composition and which 
 
 ## Why the base model needed adapting
 
-TinyCLIP learned from YFCC15M, a 15 million image subset of Flickr photos (the model's name says so). Photos that people choose to share online tend to be composed, in focus and reasonably lit, and stock photos, the public set used here, are more polished still. A phone library looks different: low light, motion blur, cluttered indoor scenes, half-framed subjects, selfies, screenshots, receipts and papers, and many near-identical shots.
+TinyCLIP learned from YFCC15M, a 15 million image subset of Flickr photos (the model's name says so). Photos that people choose to share online tend to be composed, in focus and reasonably lit, and stock photos, the public set used here, are more polished still. A phone library looks different, or so it was assumed: low light, motion blur, cluttered indoor scenes, half-framed subjects, selfies, screenshots, receipts and papers, and many near-identical shots. The direct test below checks which of those differences actually matter.
 
-The working hypothesis is that the base model's general features are good, but that what separates "cat" from "not cat" in clean web photos is not quite what separates them in a messy phone library. The decision boundaries learned on one do not hold on the other. That is a domain gap, and it is why the model needed adapting to this library at all.
+The working hypothesis was that the base model's general features are good, but that what separates "cat" from "not cat" in clean web photos is not quite what separates them in a messy phone library. That is a domain gap. It was first only inferred from the stock-trained layers failing (17% of phone photos passing against 68% to 74%). Afterwards it was tested directly.
 
-What the numbers support:
+### The direct test
 
-- The same recipe gave 17% of everyday photos passing when the layers were trained on public photos, and 68% to 74% when trained on phone photos. Only the training photos changed.
-- Public-photo layers left 29% of phone photos with no label at all.
+The base model alone, with no training, labelled 150 phone photos and 150 public stock photos. Both sets used the same label list (a public tag list of 4,896 labels, so neither set was favoured), the same top 5 different labels per photo, and the same blind judge saying which labels are clearly visible. Photos were copied to the same size and encoding under neutral names and shuffled together, so the judge could not tell the sets apart. Screenshots and documents were skipped, which says something in itself: collecting 150 usable phone photos meant skipping 37 document-like ones, against 2 for the public set.
 
-What was not measured, so it stays a hypothesis:
+| | Public photos | Phone photos |
+|---|---|---|
+| Labels judged visible | 39% (36% to 42%) | 19% (16% to 21%) |
+| First label right | 63% | 30% |
+| Fifth label right | 29% | 11% |
 
-- The blind-judged zero-shot tests (chapter 3) used public photos only. Zero-shot on phone photos was only compared with a noisy reference, so there is no like-for-like "clean photos against messy photos" number for the base model.
-- Whether the gap comes from image quality or from subject matter (people and paperwork against landscapes and objects) was not separated.
+The phone set is 20 points worse (95% interval 16 to 24). The direction of the hypothesis is confirmed, and strongly. Two cautions on "does well on clean photos": even there only 39% of five labels were visible, and the first label was right 63% of the time. The base model is better on public photos, not good. [`results/domain-gap.md`](../../results/domain-gap.md), [`pipeline/domain_gap.py`](../../pipeline/domain_gap.py).
+
+### What the gap is not
+
+The first idea was image quality: blurry, dark phone photos. The test does not support that.
+
+| Sharpness band (photos pooled) | Phone, labels visible | Public, labels visible |
+|---|---|---|
+| Lowest third | 20% | 39% |
+| Middle third | 19% | 37% |
+| Highest third | 18% | 42% |
+
+Inside each set, sharper photos did not score better. The phone photos were not less sharp (median 669 against 615) or darker (brightness 127 against 108; only 4 of 150 phone photos were dim, against 32 public ones, which still scored 41%). These are crude measures (they do not capture sensor noise, motion blur or compression), so "not image quality as measured" is the careful reading.
+
+Subject matter explains part of the story but not the gap. 69% of the phone photos contain people against 18% of the public ones, and photos with people score lower. But the gap holds inside each group (exploratory, decided after the first results, with a people flag taken from the layers that were trained on phone photos):
+
+| Subject | Phone, visible | Public, visible |
+|---|---|---|
+| People in the photo | 17% (103 photos) | 38% (27 photos) |
+| No people | 23% (47 photos) | 39% (123 photos) |
+
+### What is left
+
+What remains is untested: composition and clutter (close, partial, indoor framing), a label list that is about objects and scenes while a phone library is about people and moments (it offered "student", "manager" and "doctor" for a portrait), and a judge that may be stricter on busy scenes. The measured conclusion is that the base model's labels fit this library much worse than they fit public photos, by a margin large enough to need adapting, and that the cause is not simply blur or darkness.
+
+Limits: 150 photos per set, one judge model, and one judge helper read two photos in one step against its instructions.
 
 This is the reason a linear probe fits the job. It adapts the model to a particular library cheaply: it re-weights the features the model already produces towards what this library's labels look like, without touching the 40 MB model. The adaptation data has to look like the library it will serve.
 
