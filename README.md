@@ -10,7 +10,7 @@ This repository is a case study. The story of how it got there, including the de
 
 **The goal.** A photo app needs to know what is in each photo ("a park", "a selfie", "a receipt", "a motorcycle") so it can group photos into albums. It has to do this on the phone itself, offline, with a small model. The target was 3 to 5 labels per photo, mostly correct (at least 7 out of 10).
 
-**The problem.** Small models can describe photos, but turning that into a good list of labels was hard. As first set up, every model returned a ranked list whether or not the labels fit. Only the first label or two were reliable. A bigger model (SigLIP 2, about 95 MB) was heavy for a phone, and it did no better.
+**The problem.** Small models can describe photos, but turning that into a good list of labels was hard. As first set up, every model returned a ranked list whether or not the labels fit. Only the first label or two were reliable.
 
 **What was tried.**
 1. Zero-shot: match each photo against a list of label words with no training. It named many different labels, but only the first one or two per photo were dependable.
