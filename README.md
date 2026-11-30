@@ -6,8 +6,6 @@ A frozen TinyCLIP 39M turns a photo into 512 numbers. On top of that sit 305 tin
 
 This repository is a case study. The story of how it got there, including the dead ends, is the main content. The training scripts, the resulting layers and a side-by-side local demo back it up.
 
-> Status: under construction. The story chapters and results are being added first, then the scripts, the model and the demo. See `docs/PLAN.md` for the tracker.
-
 ## Try it
 
 ```
@@ -18,6 +16,20 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 The demo labels your photo twice from one pass of the model: the base model alone on the left, with the added layers on the right. Details and caveats: [`docs/demo.md`](docs/demo.md).
+
+## What is in the repository
+
+| Path | What |
+|---|---|
+| `docs/story/` | The narrative, eight short chapters |
+| `pipeline/` | The training and evaluation scripts (embed, candidates, train, qualify, tag, judge, export) |
+| `labeller/` | The runtime: picture encoder, tagger, zero-shot base, CLI |
+| `model/content_layers.json` | The result: 305 layers, 229 labels, 0.87 MB |
+| `demo/` | The local side-by-side web app |
+| `results/` | The measured numbers behind every chapter, numbers only |
+| `tests/` | 23 tests: layers, tagger, export, CLI, browser parity, privacy |
+
+The training photos are not included (a private library and a stock dataset whose terms bar redistribution). The scripts take any folder of photos, so you can run the same recipe on your own.
 
 ## The problem
 

@@ -1,6 +1,6 @@
 # Local Image Labeller: spec, plan and tracker
 
-Status: approved by the owner, in progress. One document for the spec, the plan and the tracker.
+Status: approved, in progress. One document for the spec, the plan and the tracker.
 
 ## Spec
 
@@ -72,4 +72,16 @@ Commits are made at the end of each milestone, with the tracker ticked in the sa
 - [x] M7 CLI: `labeller` package with `--compare`, parity and smoke tests
 - [x] M8 Web demo: side-by-side labelling in the browser, parity test against Python (logic and resize verified in Node with the real WebAssembly runtime; the page itself is not yet exercised in a browser, see `docs/demo.md`)
 - [x] M9 The phone run and the retraining round: chapter 6, lessons and open items
-- [ ] M10 Polish: README with screenshots, final checks, privacy test green
+- [x] M10 Polish: README with screenshots, final checks, privacy test green
+
+## Acceptance check (final)
+
+| AC | How it was checked | Result |
+|---|---|---|
+| AC-1 README states goal, bars and result with real numbers, no private data | Read against `results/`; privacy test | Met |
+| AC-2 Each chapter ties to a script and a results file | Links in each chapter | Met |
+| AC-3 `scripts/setup.py` fetches and prepares everything, public sources only, re-runnable | Run twice; fresh clone check | Met |
+| AC-4 Python and browser taggers agree | `tests/test_js_parity.py` with the real WebAssembly runtime: resize identical to Pillow on 13 images, same labels from the same vector, 92% label agreement end to end on the six sample photos (the int8 kernels differ slightly between runtimes) | Met, with that stated difference |
+| AC-5 Demo shows two columns from the same photo, fully in the browser | Code written and its shared logic tested; the page itself has **not** been exercised in a real browser (the build environment could not open a local port) | Open: please run `scripts/serve.py` and report |
+| AC-6 Training scripts run end to end on a synthetic dataset | `tests/test_layers.py`, `tests/test_export.py` | Met |
+| AC-7 No private data in the repository | `tests/test_privacy.py` | Met |
