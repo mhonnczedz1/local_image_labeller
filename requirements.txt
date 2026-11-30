@@ -1,0 +1,9 @@
+numpy>=2.0
+onnx>=1.17
+onnxruntime>=1.20
+pillow>=11.0
+tokenizers>=0.20
+huggingface_hub>=0.26
+scikit-learn>=1.5
+joblib>=1.4
+pytest>=8.0

@@ -64,7 +64,7 @@ The shipped layers were trained on a private photo library plus 600 stock photos
 Commits are made at the end of each milestone, with the tracker ticked in the same commit.
 
 - [x] M1 Scaffold: project rules, license, ignore rules, this document
-- [ ] M2 Story foundations: README draft, chapter 1 (the goal and the bars), the evaluation method
+- [x] M2 Story foundations: README draft, chapter 1 (the goal and the bars), the evaluation method
 - [ ] M3 The baseline: zero-shot embedder script, chapter 2 (what zero-shot can do), results
 - [ ] M4 The answer key problem: layer training script, chapter 3 (pick the best 4 against yes or no for every candidate), results
 - [ ] M5 Own photos and the top-up rule: chapter 4, tagger reference, evaluation script, results
