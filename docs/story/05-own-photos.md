@@ -55,6 +55,14 @@ What remains is untested: composition and clutter (close, partial, indoor framin
 
 Limits: 150 photos per set, one judge model, and one judge helper read two photos in one step against its instructions.
 
+### Two theories, not yet tested
+
+**1. The probe changes the decision, not the eyesight.** The picture model sees exactly what it saw before: a photo's 512 numbers are identical with or without the layers. What the layers add is a narrower, phone-shaped vocabulary (229 labels instead of 4,896 general tags), a per-label idea of what counts as "clearly visible" learned from yes or no answers, a cut-off that lets a weak match be dropped (the base model always returns five labels, fit or not), and a top-up so photos do not end up with too few. So "only names what is clearly visible" describes the result, but the likely explanation is vocabulary fit and calibration, not a sharper view of the photo.
+
+How much comes from the vocabulary and how much from the cut-offs and training is not separated. The 19% above used the open 4,896-label list and the layered results used 229 labels, with different judges, so the numbers cannot be subtracted. The test that would separate them: run the base model with the same 229 labels on phone photos, judged the same way, next to the layers' output. (The demo's left column is exactly that comparison.)
+
+**2. Composition and clutter.** If sharpness and brightness do not explain the gap, a leading candidate is that phone photos are busier and more loosely framed: several things partly in view, backgrounds, close crops. A cluttered photo could pull several loosely related labels from the base model, none of them clearly visible. This is a hypothesis. A rough test would split photos by a clutter measure (number of distinct objects, edge density) and see whether the gap grows with it, though such measures are crude.
+
 This is the reason a linear probe fits the job. It adapts the model to a particular library cheaply: it re-weights the features the model already produces towards what this library's labels look like, without touching the 40 MB model. The adaptation data has to look like the library it will serve.
 
 ## Training on the author's own photos

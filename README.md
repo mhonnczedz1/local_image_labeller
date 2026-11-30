@@ -142,6 +142,14 @@ The original goal was about 1,000 labels with 30 or more examples each. That was
 
 The 229 labels are best read as a starting set and a worked example. The scripts in `pipeline/` do each step.
 
+## Theories not yet tested
+
+These are explanations we believe, each with the test that would settle it.
+
+1. **The probe changes the decision, not the eyesight.** The picture model sees the same thing with or without the layers. What changes is a vocabulary that fits phone photos (229 labels instead of 4,896 general tags), a learned idea of "clearly visible" for each label, and a cut-off that lets a weak match be dropped, where the base model always returns five labels. *Test:* run the base model with the same 229 labels on phone photos and compare it with the layers, judged the same way. That separates vocabulary from calibration.
+2. **Composition and clutter explain the gap, not image quality.** Sharpness and brightness did not (sharper photos scored no better in either set). Busier, looser framing is a leading candidate. *Test:* split photos by a clutter measure and see whether the gap grows with it.
+3. **Labels found on one person's everyday photos carry over to other everyday libraries.** Plausible because the base model is general and everyday photos overlap a lot. *Test:* run the same recipe on other people's photos and compare.
+
 ## Honest limits
 
 - The trained layers were fitted on one person's photo library plus 600 stock photos. They are strongest on the kind of everyday phone photos they saw (people, selfies, receipts, vehicles, places) and weaker elsewhere. How they would do on other people's photos is untested (see above). That the base model is much less reliable on phone photos than on public ones is measured (chapter 5); why is not fully explained.

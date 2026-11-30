@@ -9,6 +9,10 @@
 5. **Judge with a different model than the one that labelled, on photos nobody tuned on.** Blind, merged lists, a fresh set at the end. The pilot said 81%, the fresh test 83%; a gap would have exposed overfitting.
 6. **Measure on the real runtime.** The phone's vectors differ from the laptop's. The first phone run scored 15 points below the laptop test (chapter 7).
 
+## What the probe changes, in one sentence
+
+It does not give the model a sharper eye. It gives it a vocabulary that fits the library and a calibrated yes or no for each label, including the ability to say nothing. How much of the gain is vocabulary and how much is calibration is an open question (see below).
+
 ## What did not help (and was tried)
 
 - A bigger model: SigLIP 2 base at about 95 MB was no better than TinyCLIP 39M at about 40 MB, in zero-shot and with layers.
@@ -24,6 +28,9 @@
 - **229 labels, not 1,000.** The aim was about 1,000 labels with 30 or more examples each. The final set is 229, and many are generic or colour words. A free-form tag pass, human-verified public datasets (Open Images was scoped: 276 of its labels had 30 or more verified examples in its validation split alone) and more of the author's own photos are the routes.
 - **Provenance of the layers.** They were trained on one person's photo library and 600 stock photos whose dataset terms bar redistributing the data. Whether publishing weights trained on it is covered was never confirmed with the provider. Decide before publishing the layers anywhere.
 - **Older phones.** The phone numbers come from one 8 GB device and are optimistic for 4 GB phones.
+- **Vocabulary against calibration.** Running the base model with the same 229 labels as the layers, on phone photos, judged the same way, would show how much the probe adds beyond the smaller, phone-shaped label list.
+- **Composition and clutter.** A leading but untested explanation for the gap. A clutter measure (distinct objects, edge density) split against label accuracy would be a first, rough test.
+- **Other people's photos.** The hope is that labels found on one person's everyday photos carry over to other everyday libraries. Unmeasured.
 - **The cause of the domain gap.** The gap is measured (a 20 point drop for the base model on phone photos), and it is not sharpness, brightness or people against no people, by the crude measures used. What is left is untested: composition and clutter, a label list that is about objects while a phone library is about people and moments, and judge strictness on busy scenes.
 - **Small test sets.** Pilot and fresh test percentages carry error bars near 8 to 9 points; the phone sets of 175 and 198 photos are better but still not large.
 
