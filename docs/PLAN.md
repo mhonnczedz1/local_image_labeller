@@ -71,5 +71,5 @@ Commits are made at the end of each milestone, with the tracker ticked in the sa
 - [x] M6 Export and the model: merge and export script, `model/content_layers.json`, `scripts/setup.py`, chapter 5
 - [x] M7 CLI: `labeller` package with `--compare`, parity and smoke tests
 - [x] M8 Web demo: side-by-side labelling in the browser, parity test against Python (logic and resize verified in Node with the real WebAssembly runtime; the page itself is not yet exercised in a browser, see `docs/demo.md`)
-- [ ] M9 The phone run and the retraining round: chapter 6, lessons and open items
+- [x] M9 The phone run and the retraining round: chapter 6, lessons and open items
 - [ ] M10 Polish: README with screenshots, final checks, privacy test green

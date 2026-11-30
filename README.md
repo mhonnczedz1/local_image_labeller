@@ -54,8 +54,8 @@ The turning point was not a better model. Bigger models (SigLIP 2 at about 95 MB
 4. [Learned layers and the answer key](docs/story/04-the-answer-key.md): why more data, bigger models and lower bars did not help, and the one change that did.
 5. [Training on the photos that matter](docs/story/05-own-photos.md): the domain gap, the count ceiling, the top-up rule and the fresh test.
 6. [Shipping the layers](docs/story/06-shipping-the-layers.md): merging, the one-file format, the 40 MB picture model.
-
-More chapters follow as the project is built (see the tracker).
+7. [On the phone, and the retraining round](docs/story/07-the-phone.md): what changed on a real device and the fresh-set check.
+8. [Lessons, and what is still open](docs/story/08-lessons.md).
 
 ## Honest limits
 
