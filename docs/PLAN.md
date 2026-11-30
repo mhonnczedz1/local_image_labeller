@@ -69,7 +69,7 @@ Commits are made at the end of each milestone, with the tracker ticked in the sa
 - [x] M4 The answer key problem: layer training script, chapter 3 (pick the best 4 against yes or no for every candidate), results
 - [x] M5 Own photos and the top-up rule: chapter 4, tagger reference, evaluation script, results
 - [x] M6 Export and the model: merge and export script, `model/content_layers.json`, `scripts/setup.py`, chapter 5
-- [ ] M7 CLI: `labeller` package with `--compare`, parity and smoke tests
+- [x] M7 CLI: `labeller` package with `--compare`, parity and smoke tests
 - [ ] M8 Web demo: side-by-side labelling in the browser, parity test against Python
 - [ ] M9 The phone run and the retraining round: chapter 6, lessons and open items
 - [ ] M10 Polish: README with screenshots, final checks, privacy test green
