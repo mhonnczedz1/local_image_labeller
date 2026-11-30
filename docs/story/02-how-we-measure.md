@@ -31,12 +31,13 @@ The small model was nearly as good and much cheaper per photo, so it wrote the y
 
 ## Honest cut-offs
 
-Every label has a cut-off: the score above which the label is kept. Cut-offs were chosen to make a label right at least 70% of the time, and two rules kept that honest.
+Every label has a cut-off: the score above which the label is kept. Cut-offs were chosen to make a label right at least 70% of the time, and the rule that kept that honest is simple: **a layer is never scored on a photo it trained on.**
 
-- The cut-off is picked inside the training part of a 5-fold cross validation, using out of fold predictions. A layer never scores a photo it trained on.
-- A label only "qualifies" if it is right at least 70% of the time when scored on photos that did not pick its cut-off.
+- Cut-offs come from out-of-fold predictions. In a 5-fold cross validation each photo is scored by a layer trained on the other four folds, and the cut-off is the smallest score at which the kept photos are right at least 70% of the time.
+- In the early experiments (chapter 4) the test was stricter and nested. The cut-off was picked from inner folds inside each training part, then applied to the fold held back, and a label only "qualified" if its kept labels were right at least 70% of the time on photos that did not pick the cut-off.
+- In the later yes or no experiments the final check was not cross validation at all: it was photos the layers never saw, labelled by the layers and judged by a different model (the fresh test in [chapter 5](05-own-photos.md)).
 
-Without this, small test sets reward overfit cut-offs. With it, the numbers are lower than they would otherwise be, and they hold up on photos that were never touched (the fresh test in [chapter 5](05-own-photos.md)).
+Without these rules, small test sets reward overfit cut-offs. With them the numbers are lower than they would otherwise be, and they held up on photos that were never touched.
 
 ## Held out photos
 

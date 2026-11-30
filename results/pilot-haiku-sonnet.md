@@ -1,4 +1,4 @@
-# S8 pilot: Haiku against Sonnet, same 100 photos, same candidates
+# Pilot: Haiku against Sonnet, same 100 photos, same candidates
 
 Both labeled each photo from the same 30 candidate labels (they could add up to 2 of their own). A blind judge (Sonnet) then kept the labels clearly visible in the picture, from the merged list of both labelers, without knowing who gave which.
 
