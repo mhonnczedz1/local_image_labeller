@@ -17,6 +17,8 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 The demo labels your photo twice from one pass of the model: the base model alone on the left, with the added layers on the right. Details and caveats: [`docs/demo.md`](docs/demo.md).
 
+![The demo labelling a cat photo, base model on the left, with the added layers on the right](docs/images/demo-cat.png)
+
 ## What is in the repository
 
 | Path | What |

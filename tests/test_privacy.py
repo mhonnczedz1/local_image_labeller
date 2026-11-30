@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
 
-IMAGE_OK = {p for p in tracked if p.startswith("demo/samples/")}
+IMAGE_OK = {p for p in tracked if p.startswith(("demo/samples/", "docs/images/"))}
 FORBIDDEN_DIRS = ("data/", "runs/", "models/", "demo/vendor/", "demo/assets/")
 PRIVATE_PATH = re.compile(r"/Users/")
 

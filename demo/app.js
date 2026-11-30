@@ -126,7 +126,7 @@ function row(label, valueText, fraction, badge) {
     const b = document.createElement('span');
     b.className = 'badge';
     b.textContent = badge;
-    name.appendChild(b);
+    name.append(' ', b); // the space keeps screen readers from reading "whitenear miss"
   }
   const val = document.createElement('span');
   val.className = 'value';

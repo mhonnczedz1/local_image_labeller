@@ -36,7 +36,16 @@ The browser code in [`demo/labeller.js`](../demo/labeller.js) mirrors the Python
 
 [`tests/test_js_parity.py`](../tests/test_js_parity.py) checks all three with the real WebAssembly runtime in Node: resize identical to Pillow on 13 images (7 synthetic sizes covering both pass orders, and the 6 samples), tagger and base ranking identical when given the same vector, and end to end label agreement on the samples.
 
+## Checked in a browser
+
+The page was exercised in Chrome (through Playwright): it loads the layers and the 40 MB model and starts the WebAssembly runtime with no console errors, labels all six samples and uploaded files, honours EXIF rotation (a rotated JPEG came out upright), handles a 5000 by 3400 photo (the canvas scales anything above 4096 px first; about 0.6 s to prepare), and shows near misses with their badge. Labelling takes about 0.6 to 0.8 s per photo on a laptop, single threaded. The browser's labels for the cat sample (animal, cat, pet) match the CLI's.
+
+![The cat sample](images/demo-cat.png)
+
+![The coffee sample, with a near miss](images/demo-coffee.png)
+
+The cup of coffee shows the labeller's limits honestly: the label list is built for phone photos and has no "coffee cup", so it offers "one person" and "close up", with "white" as a near miss.
+
 ## Known gaps
 
-- The page itself (canvas decode, drag and drop, rendering) has not been exercised in a browser yet: the environment it was built in could not open a local port. The shared logic is tested; the page code is short and was read and syntax checked. If something is off, the status bar at the top shows the error and the browser console has details.
 - HEIC photos are not supported by browsers. Convert to JPEG first.
