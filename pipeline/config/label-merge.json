@@ -1,0 +1,270 @@
+{
+ "merge": {
+  "selfie": [
+   "selfie",
+   "taking a selfie"
+  ],
+  "motorcycle": [
+   "motorcycle",
+   "motorbike",
+   "scooter",
+   "moped"
+  ],
+  "face mask": [
+   "face mask",
+   "mask"
+  ],
+  "graveyard": [
+   "grave",
+   "gravestone",
+   "graveyard"
+  ],
+  "bathroom": [
+   "bathroom",
+   "restroom",
+   "bathroom mirror",
+   "bathroom sink"
+  ],
+  "pet": [
+   "pet",
+   "a pet",
+   "dog collar"
+  ],
+  "cat": [
+   "cat",
+   "feline",
+   "tabby"
+  ],
+  "dog": [
+   "dog"
+  ],
+  "group photo": [
+   "group photo",
+   "group",
+   "a group of people"
+  ],
+  "crowd": [
+   "crowd",
+   "a crowd"
+  ],
+  "one person": [
+   "one person",
+   "person"
+  ],
+  "presentation slide": [
+   "presentation slide",
+   "presentation",
+   "projection screen"
+  ],
+  "handwritten note": [
+   "handwritten note",
+   "handwriting",
+   "writing",
+   "note",
+   "notepaper"
+  ],
+  "sign": [
+   "sign",
+   "signage"
+  ],
+  "mountain": [
+   "mountain",
+   "mountain view",
+   "mountain range",
+   "mountain landscape",
+   "snow mountain",
+   "peak"
+  ],
+  "sea": [
+   "sea",
+   "sea view"
+  ],
+  "coast": [
+   "coast",
+   "shore",
+   "headland"
+  ],
+  "forest": [
+   "forest",
+   "woodland",
+   "forest floor",
+   "evergreen"
+  ],
+  "path": [
+   "path",
+   "trail",
+   "forest path"
+  ],
+  "snow": [
+   "snow",
+   "snowy"
+  ],
+  "winter": [
+   "winter",
+   "winter scene"
+  ],
+  "night": [
+   "night",
+   "night sky",
+   "darkness",
+   "dark photo"
+  ],
+  "sunset": [
+   "sunset",
+   "dusk"
+  ],
+  "building": [
+   "building",
+   "stone building"
+  ],
+  "historic building": [
+   "historic",
+   "ancient"
+  ],
+  "arch": [
+   "arch",
+   "archway"
+  ],
+  "animal": [
+   "animal",
+   "mammal"
+  ],
+  "window": [
+   "window",
+   "window frame"
+  ],
+  "flower": [
+   "flower",
+   "bloom",
+   "petal",
+   "bouquet",
+   "floral arrangement"
+  ],
+  "helmet": [
+   "helmet",
+   "motorcycle helmet",
+   "visor"
+  ],
+  "hair": [
+   "hair",
+   "hairstyle",
+   "short hair"
+  ],
+  "car": [
+   "car",
+   "motor vehicle",
+   "vehicle",
+   "land vehicle"
+  ],
+  "van": [
+   "van",
+   "minibus"
+  ],
+  "parking": [
+   "parking",
+   "parking garage"
+  ],
+  "rock formation": [
+   "rock formation",
+   "boulder",
+   "limestone"
+  ],
+  "stairs": [
+   "staircase",
+   "stair"
+  ],
+  "church": [
+   "church",
+   "altar",
+   "religious",
+   "spire"
+  ],
+  "city": [
+   "city",
+   "urban",
+   "city view",
+   "skyscraper"
+  ],
+  "sky": [
+   "sky",
+   "cloud",
+   "cloudy sky"
+  ],
+  "text": [
+   "text",
+   "number",
+   "list"
+  ],
+  "toy": [
+   "toy",
+   "lego",
+   "building block"
+  ],
+  "meal": [
+   "meal",
+   "dining"
+  ],
+  "lake": [
+   "lake",
+   "mountain lake"
+  ],
+  "water": [
+   "water",
+   "stream",
+   "pool",
+   "underwater"
+  ],
+  "grass": [
+   "grass",
+   "grassy"
+  ],
+  "teal": [
+   "teal",
+   "turquoise"
+  ],
+  "autumn": [
+   "autumn",
+   "fall"
+  ],
+  "close up": [
+   "close up"
+  ]
+ },
+ "skip": [
+  "outdoor",
+  "indoor",
+  "standing",
+  "light",
+  "weather",
+  "sheet",
+  "board",
+  "bank",
+  "log",
+  "pattern",
+  "backdrop",
+  "profile",
+  "mouth",
+  "eye",
+  "hand",
+  "bright light",
+  "pillar",
+  "whisker",
+  "beak"
+ ],
+ "docLike": [
+  "receipt",
+  "document",
+  "screenshot",
+  "photo of a screen",
+  "qr code",
+  "handwritten note",
+  "id card",
+  "presentation slide",
+  "text",
+  "app",
+  "computer monitor"
+ ],
+ "minLabels": 3,
+ "maxLabels": 5,
+ "floor": 0.3
+}

@@ -15,7 +15,7 @@ from typing import Iterable
 import numpy as np
 from PIL import Image, ImageOps
 
-from .model_files import COMBINED, MODELS_DIR
+from .model_files import COMBINED, MODELS_DIR, PICTURE_HALF
 
 MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
 STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
@@ -79,3 +79,16 @@ class TinyClip:
     def label_vectors(self, labels: list[str]) -> np.ndarray:
         """Text vectors for labels, using the prompt the whole project used: "a photo of X"."""
         return self.texts([f"a photo of {l}" for l in labels])
+
+
+class PictureEncoder:
+    """The picture half only (about 40 MB, made by scripts/setup.py). Same vectors as TinyClip.images, no text half."""
+
+    def __init__(self, model: Path = PICTURE_HALF) -> None:
+        import onnxruntime as ort
+
+        self.sess = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
+
+    def images(self, srcs: Iterable[str | Path | Image.Image]) -> np.ndarray:
+        out = [self.sess.run(["image_embeds"], {"pixel_values": prepare(s)})[0][0] for s in srcs]
+        return l2(np.stack(out))

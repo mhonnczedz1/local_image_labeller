@@ -42,6 +42,7 @@ The turning point was not a better model. Bigger models (SigLIP 2 at about 95 MB
 3. [What zero-shot can do](docs/story/03-zero-shot.md): the no-training baseline and why it falls short.
 4. [Learned layers and the answer key](docs/story/04-the-answer-key.md): why more data, bigger models and lower bars did not help, and the one change that did.
 5. [Training on the photos that matter](docs/story/05-own-photos.md): the domain gap, the count ceiling, the top-up rule and the fresh test.
+6. [Shipping the layers](docs/story/06-shipping-the-layers.md): merging, the one-file format, the 40 MB picture model.
 
 More chapters follow as the project is built (see the tracker).
 
