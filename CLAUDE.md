@@ -1,6 +1,6 @@
 # Local Image Labeller
 
-Project type: external (public showcase project). Use public domains only (pypi.org, huggingface.co, registry.npmjs.org, github.com). Never use Apple internal domains.
+Project type: external (public showcase project). Use public domains only (pypi.org, huggingface.co, registry.npmjs.org, github.com). Never use private or internal corporate domains.
 
 A standalone case study: how a tiny on-device model (TinyCLIP 39M, frozen) plus one small learned layer per label gives 3 to 5 reliable labels per photo. The story is the product. The training scripts, the resulting layers and a local side-by-side demo back it up.
 
